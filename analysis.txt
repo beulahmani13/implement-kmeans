@@ -1,0 +1,31 @@
+Analysis of K-Means implementation and comparison with scikit-learn
+
+Data generation
+- I generated a synthetic 2D dataset consisting of three clusters with different centers and scales.
+- The dataset is simple and intended to demonstrate clustering performance and metric comparison.
+
+Implementation details
+- I implemented K-Means using NumPy only. The algorithm uses random initialization of centroids,
+  repeated assignment of points to the nearest centroid, and centroid recomputation by mean.
+- If a centroid loses all members, it is reinitialized to a random data point to avoid empty clusters.
+
+Evaluation metrics used
+- WCSS (within-cluster sum of squares) is computed by summing squared distances of points to their assigned centroid.
+- scikit-learn reports an inertia value which is equivalent to WCSS for its clustering result.
+- The Silhouette Score is also computed to support the choice of the number of clusters in a more robust way than simple heuristics.
+
+Comparison methodology and results
+- Run the scratch implementation and scikit-learn KMeans with the same number of clusters and random state.
+- Compare WCSS values from both implementations. Small differences can arise due to different initialization and implementation details.
+- Compute Silhouette Scores for each set of labels to assess cluster separation quality objectively.
+- Report the results in the analysis and discuss any differences. Note that inertia alone does not guarantee better clustering for downstream tasks.
+
+Notes on selecting the number of clusters
+- The Elbow Method (plotting WCSS vs K) is a heuristic. It can indicate where adding more clusters stops improving WCSS substantially.
+- The Silhouette Score gives a per-sample measure of how well a sample aligns with its cluster compared to other clusters. Use this to validate the elbow decision.
+- When possible, use both metrics and explain limitations in the written analysis rather than relying on a single heuristic.
+
+Usage instructions
+- Run 'python compare_with_sklearn.py' to see WCSS and silhouette comparisons. If scikit-learn is not installed,
+  install it with 'pip install scikit-learn' and re-run the script.
+- Run 'python visualize.py' to produce a cluster image file called 'clusters.png'.
